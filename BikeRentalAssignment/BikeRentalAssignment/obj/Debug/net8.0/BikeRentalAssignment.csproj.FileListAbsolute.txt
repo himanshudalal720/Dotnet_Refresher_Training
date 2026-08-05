@@ -1,0 +1,14 @@
+D:\Capgemini\Dotnet_Refresher_Training\BikeRentalAssignment\BikeRentalAssignment\bin\Debug\net8.0\BikeRentalAssignment.exe
+D:\Capgemini\Dotnet_Refresher_Training\BikeRentalAssignment\BikeRentalAssignment\bin\Debug\net8.0\BikeRentalAssignment.deps.json
+D:\Capgemini\Dotnet_Refresher_Training\BikeRentalAssignment\BikeRentalAssignment\bin\Debug\net8.0\BikeRentalAssignment.runtimeconfig.json
+D:\Capgemini\Dotnet_Refresher_Training\BikeRentalAssignment\BikeRentalAssignment\bin\Debug\net8.0\BikeRentalAssignment.dll
+D:\Capgemini\Dotnet_Refresher_Training\BikeRentalAssignment\BikeRentalAssignment\bin\Debug\net8.0\BikeRentalAssignment.pdb
+D:\Capgemini\Dotnet_Refresher_Training\BikeRentalAssignment\BikeRentalAssignment\obj\Debug\net8.0\BikeRentalAssignment.GeneratedMSBuildEditorConfig.editorconfig
+D:\Capgemini\Dotnet_Refresher_Training\BikeRentalAssignment\BikeRentalAssignment\obj\Debug\net8.0\BikeRentalAssignment.AssemblyInfoInputs.cache
+D:\Capgemini\Dotnet_Refresher_Training\BikeRentalAssignment\BikeRentalAssignment\obj\Debug\net8.0\BikeRentalAssignment.AssemblyInfo.cs
+D:\Capgemini\Dotnet_Refresher_Training\BikeRentalAssignment\BikeRentalAssignment\obj\Debug\net8.0\BikeRentalAssignment.csproj.CoreCompileInputs.cache
+D:\Capgemini\Dotnet_Refresher_Training\BikeRentalAssignment\BikeRentalAssignment\obj\Debug\net8.0\BikeRentalAssignment.dll
+D:\Capgemini\Dotnet_Refresher_Training\BikeRentalAssignment\BikeRentalAssignment\obj\Debug\net8.0\refint\BikeRentalAssignment.dll
+D:\Capgemini\Dotnet_Refresher_Training\BikeRentalAssignment\BikeRentalAssignment\obj\Debug\net8.0\BikeRentalAssignment.pdb
+D:\Capgemini\Dotnet_Refresher_Training\BikeRentalAssignment\BikeRentalAssignment\obj\Debug\net8.0\BikeRentalAssignment.genruntimeconfig.cache
+D:\Capgemini\Dotnet_Refresher_Training\BikeRentalAssignment\BikeRentalAssignment\obj\Debug\net8.0\ref\BikeRentalAssignment.dll
