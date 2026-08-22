@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "StayEasy.Gateway": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:7067;http://localhost:7068"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+## Ignore Visual Studio / VS Code temporary files and build output
+.vs/
+.kiro/
+.vscode/
+**/bin/
+**/obj/
+**/out/
+**/coverage/
+**/TestResults/
+[Dd]ebug/
+[Rr]elease/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosv
+*.userprefs
+*.slnLaunch.user
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db

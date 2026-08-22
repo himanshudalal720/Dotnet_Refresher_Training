@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "StayEasy.Identity.API": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:7006;http://localhost:7007"
+    }
+  }
+}

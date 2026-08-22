@@ -1,0 +1,131 @@
+2026-08-22 08:57:20.443 +05:30 [INF] Now listening on: https://localhost:7006
+2026-08-22 08:57:20.523 +05:30 [INF] Now listening on: http://localhost:7007
+2026-08-22 08:57:20.644 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-22 08:57:20.676 +05:30 [INF] Hosting environment: Development
+2026-08-22 08:57:20.691 +05:30 [INF] Content root path: D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API
+2026-08-22 09:01:16.564 +05:30 [INF] Now listening on: https://localhost:7006
+2026-08-22 09:01:16.612 +05:30 [INF] Now listening on: http://localhost:7007
+2026-08-22 09:01:16.812 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-22 09:01:16.817 +05:30 [INF] Hosting environment: Development
+2026-08-22 09:01:16.819 +05:30 [INF] Content root path: D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API
+2026-08-22 09:10:16.033 +05:30 [INF] Now listening on: https://localhost:7006
+2026-08-22 09:10:16.082 +05:30 [INF] Now listening on: http://localhost:7007
+2026-08-22 09:10:16.158 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-22 09:10:16.161 +05:30 [INF] Hosting environment: Development
+2026-08-22 09:10:16.162 +05:30 [INF] Content root path: D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API
+2026-08-22 09:24:07.261 +05:30 [INF] Now listening on: https://localhost:7006
+2026-08-22 09:24:07.440 +05:30 [INF] Now listening on: http://localhost:7007
+2026-08-22 09:24:07.575 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-22 09:24:07.577 +05:30 [INF] Hosting environment: Development
+2026-08-22 09:24:07.579 +05:30 [INF] Content root path: D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API
+2026-08-22 09:55:50.343 +05:30 [INF] Now listening on: https://localhost:7006
+2026-08-22 09:55:50.403 +05:30 [INF] Now listening on: http://localhost:7007
+2026-08-22 09:55:50.528 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-22 09:55:50.536 +05:30 [INF] Hosting environment: Development
+2026-08-22 09:55:50.550 +05:30 [INF] Content root path: D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API
+2026-08-22 10:27:00.271 +05:30 [INF] Now listening on: https://localhost:7006
+2026-08-22 10:27:00.363 +05:30 [INF] Now listening on: http://localhost:7007
+2026-08-22 10:27:00.553 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-22 10:27:00.599 +05:30 [INF] Hosting environment: Development
+2026-08-22 10:27:00.664 +05:30 [INF] Content root path: D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API
+2026-08-22 10:31:08.211 +05:30 [INF] Now listening on: https://localhost:7006
+2026-08-22 10:31:08.322 +05:30 [INF] Now listening on: http://localhost:7007
+2026-08-22 10:31:08.417 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-22 10:31:08.562 +05:30 [INF] Hosting environment: Development
+2026-08-22 10:31:08.678 +05:30 [INF] Content root path: D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API
+2026-08-22 10:37:00.604 +05:30 [INF] Now listening on: https://localhost:7006
+2026-08-22 10:37:00.673 +05:30 [INF] Now listening on: http://localhost:7007
+2026-08-22 10:37:00.926 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-22 10:37:00.928 +05:30 [INF] Hosting environment: Development
+2026-08-22 10:37:00.929 +05:30 [INF] Content root path: D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API
+2026-08-22 10:37:36.343 +05:30 [ERR] Unhandled exception: A user with email 'newadmin@stayeasy.com' already exists.
+System.InvalidOperationException: A user with email 'newadmin@stayeasy.com' already exists.
+   at StayEasy.Identity.Application.Services.IdentityService.RegisterAsync(RegisterRequestDto request) in D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.Application\Services\IdentityService.cs:line 102
+   at StayEasy.Identity.API.Controllers.AuthController.Signup(RegisterRequestDto request) in D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API\Controllers\IdentityControllers.cs:line 20
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2026-08-22 11:09:56.277 +05:30 [INF] Now listening on: https://localhost:7006
+2026-08-22 11:09:56.357 +05:30 [INF] Now listening on: http://localhost:7007
+2026-08-22 11:09:56.515 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-22 11:09:56.738 +05:30 [INF] Hosting environment: Development
+2026-08-22 11:09:56.822 +05:30 [INF] Content root path: D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API
+2026-08-22 11:17:53.698 +05:30 [INF] Now listening on: https://localhost:7006
+2026-08-22 11:17:53.757 +05:30 [INF] Now listening on: http://localhost:7007
+2026-08-22 11:17:53.856 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-22 11:17:53.869 +05:30 [INF] Hosting environment: Development
+2026-08-22 11:17:53.871 +05:30 [INF] Content root path: D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API
+2026-08-22 11:35:04.594 +05:30 [INF] Now listening on: https://localhost:7006
+2026-08-22 11:35:04.650 +05:30 [INF] Now listening on: http://localhost:7007
+2026-08-22 11:35:04.718 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-22 11:35:04.720 +05:30 [INF] Hosting environment: Development
+2026-08-22 11:35:04.721 +05:30 [INF] Content root path: D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API
+2026-08-22 11:36:57.243 +05:30 [ERR] Unhandled exception: Invalid email or password.
+System.UnauthorizedAccessException: Invalid email or password.
+   at StayEasy.Identity.Application.Services.IdentityService.LoginAsync(LoginRequestDto request) in D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.Application\Services\IdentityService.cs:line 123
+   at StayEasy.Identity.API.Controllers.AuthController.Login(LoginRequestDto request) in D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API\Controllers\IdentityControllers.cs:line 27
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2026-08-22 11:37:44.475 +05:30 [ERR] Unhandled exception: Invalid email or password.
+System.UnauthorizedAccessException: Invalid email or password.
+   at StayEasy.Identity.Application.Services.IdentityService.LoginAsync(LoginRequestDto request) in D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.Application\Services\IdentityService.cs:line 123
+   at StayEasy.Identity.API.Controllers.AuthController.Login(LoginRequestDto request) in D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API\Controllers\IdentityControllers.cs:line 27
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2026-08-22 11:40:22.010 +05:30 [ERR] Unhandled exception: Invalid email or password.
+System.UnauthorizedAccessException: Invalid email or password.
+   at StayEasy.Identity.Application.Services.IdentityService.LoginAsync(LoginRequestDto request) in D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.Application\Services\IdentityService.cs:line 123
+   at StayEasy.Identity.API.Controllers.AuthController.Login(LoginRequestDto request) in D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API\Controllers\IdentityControllers.cs:line 27
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2026-08-22 11:40:33.691 +05:30 [ERR] Unhandled exception: Invalid email or password.
+System.UnauthorizedAccessException: Invalid email or password.
+   at StayEasy.Identity.Application.Services.IdentityService.LoginAsync(LoginRequestDto request) in D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.Application\Services\IdentityService.cs:line 123
+   at StayEasy.Identity.API.Controllers.AuthController.Login(LoginRequestDto request) in D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API\Controllers\IdentityControllers.cs:line 27
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+2026-08-22 14:18:43.414 +05:30 [INF] Now listening on: https://localhost:7006
+2026-08-22 14:18:43.486 +05:30 [INF] Now listening on: http://localhost:7007
+2026-08-22 14:18:44.147 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-22 14:18:44.166 +05:30 [INF] Hosting environment: Development
+2026-08-22 14:18:44.170 +05:30 [INF] Content root path: D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API
+2026-08-22 14:21:12.024 +05:30 [INF] Now listening on: https://localhost:7006
+2026-08-22 14:21:12.102 +05:30 [INF] Now listening on: http://localhost:7007
+2026-08-22 14:21:12.229 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-22 14:21:12.238 +05:30 [INF] Hosting environment: Development
+2026-08-22 14:21:12.240 +05:30 [INF] Content root path: D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API
+2026-08-22 14:47:35.347 +05:30 [ERR] Unhandled exception: Invalid email or password.
+System.UnauthorizedAccessException: Invalid email or password.
+   at StayEasy.Identity.Application.Services.IdentityService.LoginAsync(LoginRequestDto request) in D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.Application\Services\IdentityService.cs:line 127
+   at StayEasy.Identity.API.Controllers.AuthController.Login(LoginRequestDto request) in D:\Capgemini\Dotnet_Refresher_Training\StayEasy\src\Services\Identity\StayEasy.Identity.API\Controllers\IdentityControllers.cs:line 27
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)

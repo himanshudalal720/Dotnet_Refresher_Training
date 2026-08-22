@@ -1,0 +1,1057 @@
+{
+  "info": {
+    "name": "StayEasy",
+    "_postman_id": "stayeasy-backend-collection",
+    "description": "StayEasy Backend API Collection — covers Identity, Catalog, Booking, and Admin services via the Ocelot Gateway.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Identity",
+      "item": [
+        {
+          "name": "POST signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstName\":\"Test\",\"lastName\":\"User\",\"email\":\"test@example.com\",\"password\":\"Test@1234\",\"confirmPassword\":\"Test@1234\",\"terms\":true}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gateway/auth/signup",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "auth", "signup"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"test@example.com\",\"password\":\"Test@1234\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gateway/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "auth", "login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login successful\", function() { pm.response.to.have.status(200); });",
+                  "const res = pm.response.json();",
+                  "pm.environment.set(\"jwtToken\", res.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST refresh",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"token\":\"{{refreshToken}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gateway/auth/refresh",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "auth", "refresh"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "auth", "logout"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/users/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "users", "profile"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstName\":\"Updated\",\"lastName\":\"User\",\"phoneNumber\":\"9876543210\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gateway/users/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "users", "profile"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET admin users",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminJwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/admin/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "admin", "users"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT user status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminJwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"Active\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gateway/admin/users/{{userId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "admin", "users", "{{userId}}", "status"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Catalog",
+      "item": [
+        {
+          "name": "GET hotels",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/catalog/hotels?city=London",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "catalog", "hotels"],
+              "query": [
+                { "key": "city", "value": "London" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET hotel by id",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/catalog/hotels/{{hotelId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "catalog", "hotels", "{{hotelId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200 or 404\", function () { pm.expect(pm.response.code).to.be.oneOf([200, 404]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET hotel rooms",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/catalog/hotels/{{hotelId}}/rooms",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "catalog", "hotels", "{{hotelId}}", "rooms"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET featured hotels",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/catalog/featured-hotels",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "catalog", "featured-hotels"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET destinations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/catalog/destinations",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "catalog", "destinations"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST create hotel",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminJwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Grand Hotel\",\"description\":\"A great hotel\",\"city\":\"London\",\"country\":\"UK\",\"address\":\"1 Main St\",\"starRating\":4}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gateway/admin/hotels",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "admin", "hotels"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"hotelId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT update hotel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminJwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Grand Hotel Updated\",\"description\":\"Updated\",\"city\":\"London\",\"country\":\"UK\",\"address\":\"1 Main St\",\"starRating\":5}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gateway/admin/hotels/{{hotelId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "admin", "hotels", "{{hotelId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE hotel",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminJwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/admin/hotels/{{hotelId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "admin", "hotels", "{{hotelId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST create room",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminJwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Deluxe Room\",\"description\":\"Large room\",\"maxGuests\":3,\"pricePerNight\":199.99,\"totalRooms\":10}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gateway/admin/hotels/{{hotelId}}/rooms",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "admin", "hotels", "{{hotelId}}", "rooms"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"roomTypeId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Booking",
+      "item": [
+        {
+          "name": "GET cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/bookings/cart",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "bookings", "cart"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST add to cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"roomTypeId\":\"{{roomTypeId}}\",\"hotelId\":\"{{hotelId}}\",\"hotelName\":\"Grand Hotel\",\"roomTypeName\":\"Deluxe Room\",\"checkIn\":\"2026-11-01\",\"checkOut\":\"2026-11-04\",\"guests\":2,\"pricePerNight\":199.99,\"maxGuests\":3}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gateway/bookings/cart/add",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "bookings", "cart", "add"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE remove cart item",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/bookings/cart/{{cartItemId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "bookings", "cart", "{{cartItemId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"guestFirstName\":\"John\",\"guestLastName\":\"Doe\",\"guestEmail\":\"john@example.com\",\"guestPhone\":\"1234567890\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gateway/bookings/checkout",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "bookings", "checkout"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.environment.set(\"bookingId\", pm.response.json().bookingId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST simulate payment (success)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"bookingId\":\"{{bookingId}}\",\"method\":\"Credit Card\",\"cardNumber\":\"1234567890123450\",\"expiry\":\"12/26\",\"cvv\":\"123\",\"cardholderName\":\"John Doe\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gateway/bookings/payment/simulate",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "bookings", "payment", "simulate"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Payment status is SUCCESS\", function () { pm.expect(pm.response.json().status).to.eql(\"SUCCESS\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST simulate payment (fail)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"bookingId\":\"{{bookingId}}\",\"method\":\"Credit Card\",\"cardNumber\":\"1234567890123451\",\"expiry\":\"12/26\",\"cvv\":\"123\",\"cardholderName\":\"John Doe\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gateway/bookings/payment/simulate",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "bookings", "payment", "simulate"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Payment status is FAILED\", function () { pm.expect(pm.response.json().status).to.eql(\"FAILED\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET my bookings",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/bookings/my-bookings",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "bookings", "my-bookings"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET booking by id",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/bookings/{{bookingId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "bookings", "{{bookingId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE cancel booking",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/bookings/{{bookingId}}/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "bookings", "{{bookingId}}", "cancel"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200 or 422\", function () { pm.expect(pm.response.code).to.be.oneOf([200, 422]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST refund request",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/bookings/{{bookingId}}/refund-request",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "bookings", "{{bookingId}}", "refund-request"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200 or 422\", function () { pm.expect(pm.response.code).to.be.oneOf([200, 422]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST create itinerary",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"bookingId\":\"{{bookingId}}\",\"title\":\"My Trip\",\"notes\":\"Bring passport\",\"activities\":[]}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gateway/bookings/itinerary",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "bookings", "itinerary"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"itineraryId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET itineraries",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/bookings/itinerary",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "bookings", "itinerary"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "GET dashboard summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminJwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/admin/dashboard/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "admin", "dashboard", "summary"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET all bookings",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminJwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/admin/bookings?page=1&pageSize=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "admin", "bookings"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "10" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET recent bookings",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminJwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/admin/bookings/recent",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "admin", "bookings", "recent"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT update booking status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminJwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":4}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/gateway/admin/bookings/{{bookingId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "admin", "bookings", "{{bookingId}}", "status"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200 or 422\", function () { pm.expect(pm.response.code).to.be.oneOf([200, 422]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST approve refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminJwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/admin/bookings/{{bookingId}}/approve-refund",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "admin", "bookings", "{{bookingId}}", "approve-refund"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200 or 422\", function () { pm.expect(pm.response.code).to.be.oneOf([200, 422]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET occupancy report",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminJwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/admin/reports/occupancy?start=2026-01-01&end=2026-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "admin", "reports", "occupancy"],
+              "query": [
+                { "key": "start", "value": "2026-01-01" },
+                { "key": "end", "value": "2026-12-31" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET revenue report",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminJwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/admin/reports/revenue?start=2026-01-01&end=2026-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "admin", "reports", "revenue"],
+              "query": [
+                { "key": "start", "value": "2026-01-01" },
+                { "key": "end", "value": "2026-12-31" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET cancellations report",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminJwtToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/gateway/admin/reports/cancellations?start=2026-01-01&end=2026-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["gateway", "admin", "reports", "cancellations"],
+              "query": [
+                { "key": "start", "value": "2026-01-01" },
+                { "key": "end", "value": "2026-12-31" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "https://localhost:7067", "type": "string" },
+    { "key": "jwtToken", "value": "", "type": "string" },
+    { "key": "adminJwtToken", "value": "", "type": "string" },
+    { "key": "bookingId", "value": "", "type": "string" },
+    { "key": "hotelId", "value": "", "type": "string" },
+    { "key": "roomTypeId", "value": "", "type": "string" },
+    { "key": "cartItemId", "value": "", "type": "string" },
+    { "key": "itineraryId", "value": "", "type": "string" },
+    { "key": "userId", "value": "", "type": "string" },
+    { "key": "refreshToken", "value": "", "type": "string" }
+  ]
+}
